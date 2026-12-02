@@ -1,0 +1,50 @@
+@media (max-width:560px){
+  .g4{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .editor-shell{grid-template-columns:1fr}
+  .tree{display:none}
+}
+</style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="cover" id="cover">
+  <nav class="cnav">
+    <div class="brand">
+      <span class="mark">GP</span>
+=====
+      return "<div style='font-family:system-ui;padding:24px;color:#5d6d87'><h3 style='margin:0 0 6px'>No index.html</h3><p style='font-size:13px'>Create an <code>index.html</code> file to preview this project.</p></div>";
+    }
+    let html = index;
+    html = html.replace(/<link[^>]*href=["']([^"']+)["'][^>]*>/gi, (m, href) => {
+      const key = href.replace(/^\.?\//, "");
+      return p.files[key] != null ? "<style>\n" + p.files[key] + "\n</style>" : m;
+    });
+    html = html.replace(/<script[^>]*src=["']([^"']+)["'][^>]*>\s*<\/script>/gi, (m, src) => {
+      const key = src.replace(/^\.?\//, "");
+      return p.files[key] != null ? "<script>\n" + p.files[key].replace(/<\/script>/gi, "<\\/script>") + "\n</script>" : m;
+    });
+    return html;
+  }
+  function updatePreview() {
+    const f = $("#previewFrame");
+    if (!f) return;
+=====
+  /* ---------------------------- templates ---------------------------- */
+  const TPL_LANDING = {
+    "index.html": `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pilgrim Starter</title>
+  <link rel="stylesheet" href="css/style.css" />
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <strong>Pilgrim Starter</strong>
+    <nav><a href="#features">Features</a><a href="#contact">Contact</a></nav>
+  </header>

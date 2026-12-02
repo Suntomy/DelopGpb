@@ -1,0 +1,11 @@
+252:.term-bar .tright{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:#4f6a8f}
+script blocks: 2 len: 1762
+/tmp/app.js:35
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js">
+                                                                             
+
+SyntaxError: Unexpected end of input
+    at wrapSafe (node:internal/modules/cjs/loader:1713:18)
+    at checkSyntax (node:internal/main/check_syntax:78:3)
+
+Node.js v22.23.5

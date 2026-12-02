@@ -1,0 +1,2 @@
+---
+      return p.files[key] != null ? "<script>\n" + p.files[key].replace(/<\/script>/gi, "<\\/script>") + "\n<\/script>" : m;

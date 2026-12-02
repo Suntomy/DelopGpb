@@ -1,0 +1,3 @@
+479:      <p class="auth-note" id="authHint">Admin demo · <code>admin</code> / <code>pilgrim2025</code> &nbsp;·&nbsp; Customer · <code>demo@pilgrim.io</code> / <code>demo1234</code></p>
+1121:      { id: "u_demo", name: "Demo Customer", email: "demo@pilgrim.io", password: "demo1234", role: "customer", plan: "Pro", joined: t - 86400000 * 26 },
+1267:      : "Admin demo · <code>admin</code> / <code>pilgrim2025</code> &nbsp;·&nbsp; Customer · <code>demo@pilgrim.io</code> / <code>demo1234</code>";

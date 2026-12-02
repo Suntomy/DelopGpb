@@ -1,0 +1,34 @@
+1878 index.html
+467:      <button class="nav-item active" data-view="overview"><span class="ni">▦</span> Overview</button>
+468:      <button class="nav-item" data-view="projects"><span class="ni">◧</span> Projects</button>
+469:      <button class="nav-item" data-view="editor"><span class="ni">⌘</span> Code editor</button>
+470:      <button class="nav-item" data-view="deployments"><span class="ni">▲</span> Deployments</button>
+472:      <button class="nav-item" data-view="terminal"><span class="ni">▮</span> Live terminal <span class="pill" id="navLive">LIVE</span></button>
+473:      <button class="nav-item" data-view="networks"><span class="ni">☁</span> Networks</button>
+475:      <button class="nav-item admin-only" data-view="wallet"><span class="ni">◈</span> Admin balance</button>
+476:      <button class="nav-item admin-only" data-view="customers"><span class="ni">☺</span> Customers</button>
+510:      <section class="view active" data-view="overview">
+585:      <section class="view" data-view="projects">
+597:      <section class="view" data-view="editor">
+642:      <section class="view" data-view="deployments">
+658:      <section class="view" data-view="terminal">
+686:      <section class="view" data-view="networks">
+698:      <section class="view" data-view="wallet">
+769:      <section class="view" data-view="customers">
+851:</body>
+911:</body>
+935:</body>
+958:function render() {
+1055:  function renderTerms() {
+1276:  function renderAll() {
+1281:  function renderChart() {
+1289:  function renderOverview() {
+1318:  function renderProjects() {
+1341:  function renderDeployments() {
+1354:  function renderCustomers() {
+1369:  function renderWallet() {
+1400:  function renderNetworks() {
+1437:  function renderTree() {
+1827:  window.GP = {
+1876:</script>
+1877:</body>

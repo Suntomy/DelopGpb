@@ -1,0 +1,25 @@
+=== BROWSER STATE ===
+URL: http://localhost:8091/
+Title: Global Pilgrim Cloud — Build, Convert, Deploy
+Result: Navigated to http://localhost:8091/ (title: Global Pilgrim Cloud — Build, Convert, Deploy, status: 200)
+
+Interactive elements (19):
+  [0] button "CustomerBuild & deploy"
+  [1] button "AdministratorOwner console"
+  [2] input
+  [3] input type="password"
+  [4] button type="submit" "Sign in to workspace"
+  [5] button type="button" "Administrator · Owner consoleadmin / pilgrim2025
+          U"
+  [6] button type="button" "Customer · Demo workspacedemo@pilgrim.gp / demo1234"
+  [7] a "Explore the platform first →"
+  [8] a "Platform" -> #features
+  [9] a "Deploy" -> #features
+  [10] a "Networks" -> #features
+  [11] button "Sign in"
+  [12] button "Sign in"
+  [13] button "Create account"
+  [14] button "CustomerBuild & deploy"
+  [15] button "AdministratorOwner console"
+  [17] input
+  [18] input type="password"

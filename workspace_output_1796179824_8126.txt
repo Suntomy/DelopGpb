@@ -1,0 +1,14 @@
+82:.cover{min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden;
+88:.cover::after{
+413:<section class="cover" id="cover">
+423:      <button class="btn sm" id="coverSignInBtn">Sign in</button>
+466:      <form id="authForm" autocomplete="off">
+1314:  function enterApp() {
+1316:    $("#cover").classList.add("hidden");
+1354:    $("#cover").classList.remove("hidden");
+1862:    // cover
+1863:    $("#coverSignInBtn").onclick = () => { $("#fEmail").focus(); $("#authCard").scrollIntoView({ behavior: "smooth", block: "center" }); };
+1867:    $("#authForm").addEventListener("submit", e => {
+2042:      ["#cover", "#app", "#sbNav", ".views"].forEach(function (sel) {
+2249:            if (nd.nodeType === 1 && (nd.id === "app" || nd.id === "cover")) {
+2322:      openModal("Delete project", "<p class='small muted'>Delete <b>" + esc(p.name) + "</b>? This removes " + Object.keys(p.files).length + " files. A recovery snapshot is kept for 30 days.</p>",

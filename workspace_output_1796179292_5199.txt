@@ -1,0 +1,198 @@
+  function seed() {
+    const t = now();
+    const admin = {
+      username: "admin",
+      email: "owner@globalpilgrim.cloud",
+      password: "pilgrim2025",
+      pin: ADMIN_PIN,
+      balance: 184920.4,
+      rate: RATE_PER_SECOND,
+      account: "",
+      owner: "Olawale Abdul-Ganiyu Adeshina"
+    };
+    const users = [
+      { id: "u_demo", name: "Demo Customer", email: "demo@pilgrim.io", password: "demo1234", role: "customer", plan: "Pro", joined: t - 86400000 * 26 },
+      { id: "u_amina", name: "Amina Yusuf", email: "amina@studio.ng", password: "amina123", role: "customer", plan: "Team", joined: t - 86400000 * 12 },
+      { id: "u_kev", name: "Kevin Mensah", email: "kevin@buildlab.co", password: "kevin123", role: "customer", plan: "Starter", joined: t - 86400000 * 5 }
+    ];
+    const projects = [
+      { id: "p_1", owner: "u_demo", name: "pilgrim-starter", files: JSON.parse(JSON.stringify(TPL_LANDING)), updated: t - 3600000, domain: "pilgrim-starter.globalpilgrim.app" },
+      { id: "p_2", owner: "u_amina", name: "amina-portfolio", files: JSON.parse(JSON.stringify(TPL_APP)), updated: t - 7200000, domain: "amina-portfolio.globalpilgrim.app" },
+      { id: "p_3", owner: "u_kev", name: "buildlab-site", files: JSON.parse(JSON.stringify(TPL_BLANK)), updated: t - 86400000, domain: "buildlab-site.globalpilgrim.app" }
+    ];
+    const deployments = [
+      { id: "d_1", project: "pilgrim-starter", owner: "u_demo", env: "production", size: 2.4, status: "live", duration: 38, revenue: DEPLOY_FEE, time: t - 3600000 },
+      { id: "d_2", project: "amina-portfolio", owner: "u_amina", env: "production", size: 1.1, status: "live", duration: 24, revenue: DEPLOY_FEE, time: t - 7200000 },
+      { id: "d_3", project: "buildlab-site", owner: "u_kev", env: "preview", size: 0.6, status: "live", duration: 19, revenue: DEPLOY_FEE, time: t - 86400000 }
+    ];
+    return {
+      admin, users, projects, deployments,
+      visits: 18432, trafficRevenue: 7741.44, deployRevenue: 750,
+      withdrawals: [], logs: [], session: null,
+      trafficSeries: [38, 52, 44, 61, 49, 72, 66, 81, 58, 74, 69, 88],
+      startedAt: t
+    };
+  }
+
+  let S;
+  function load() {
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (!raw) return seed();
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.admin || !Array.isArray(parsed.projects)) return seed();
+      return parsed;
+    } catch (e) { return seed(); }
+  }
+  function save() { S.lastSeen = now(); try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }
+  S = load();
+
+  /* ---------------------------- logging ---------------------------- */
+  function log(type, tag, msg) {
+    S.logs.push({ t: now(), type, tag, msg });
+    if (S.logs.length > 400) S.logs = S.logs.slice(-400);
+    renderTerms();
+  }
+  function termLine(l) {
+    let msg = l.msg;
+    if (!S.session || S.session.role !== "admin") msg = msg.replace(/\s*·\s*\+\$[\d.,]+/g, "");
+    return '<span class="ln ' + l.type + '"><span class="ts">' + time(l.t) + '</span><span class="tg">' + esc(l.tag) + '</span>' + esc(msg) + "</span>";
+  }
+  function visibleLogs() {
+    if (S.session && S.session.role === "admin") return S.logs;
+    const secret = { vault: 1, billing: 1, deny: 1 };
+    return S.logs.filter(l => !secret[l.tag]);
+  }
+  function renderTerms() {
+    const main = $("#termMain"), mini = $("#termMini");
+    const logs = visibleLogs();
+    if (main) {
+      const atBottom = main.scrollHeight - main.scrollTop - main.clientHeight < 60;
+      main.innerHTML = logs.slice(-200).map(termLine).join("");
+      if (atBottom) main.scrollTop = main.scrollHeight;
+    }
+    if (mini) {
+      mini.innerHTML = logs.slice(-9).map(termLine).join("");
+      mini.scrollTop = mini.scrollHeight;
+    }
+    const clock = $("#termClock");
+    if (clock) clock.textContent = time(now());
+  }
+
+  /* ---------------------------- toasts ---------------------------- */
+  function toast(msg, kind) {
+    const el = document.createElement("div");
+    el.className = "toast " + (kind || "info");
+    el.innerHTML = '<span>' + (kind === "ok" ? "✓" : kind === "err" ? "!" : "•") + "</span><span>" + esc(msg) + "</span>";
+    $("#toastWrap").appendChild(el);
+    setTimeout(() => { el.style.opacity = "0"; el.style.transform = "translateX(16px)"; el.style.transition = ".3s"; }, 3200);
+    setTimeout(() => el.remove(), 3600);
+  }
+
+  /* ---------------------------- live values ---------------------------- */
+  function paintLive() {
+    $$('[data-live="balance"]').forEach(el => el.textContent = money(S.admin.balance));
+    $$('[data-live="rate"]').forEach(el => el.textContent = "+" + money(S.admin.rate));
+    $$('[data-live="deployRev"]').forEach(el => el.textContent = money(S.deployRevenue));
+=====EDITOR=====
+      sel.innerHTML = "<option>No projects</option>";
+      $("#fileTree").innerHTML = "<div class='empty'>No projects</div>";
+      $("#codeArea").value = "";
+      $("#gutter").textContent = "1";
+      return;
+    }
+    if (!currentProjectId || !list.some(p => p.id === currentProjectId)) currentProjectId = list[0].id;
+    sel.innerHTML = list.map(p => "<option value='" + p.id + "'" + (p.id === currentProjectId ? " selected" : "") + ">" + esc(p.name) + "</option>").join("");
+    const p = project();
+    if (!p) return;
+    if (!currentFile || !(currentFile in p.files)) currentFile = Object.keys(p.files)[0] || null;
+    renderTree();
+    loadFile(currentFile);
+    updatePreview();
+  }
+  function project() { return S.projects.find(p => p.id === currentProjectId) || null; }
+
+  function renderTree() {
+    const p = project();
+    const tree = $("#fileTree");
+    if (!p || !tree) return;
+    const paths = Object.keys(p.files).sort();
+    let html = "";
+    let lastDir = "";
+    paths.forEach(path => {
+      const parts = path.split("/");
+      if (parts.length > 1) {
+        const dir = parts.slice(0, -1).join("/");
+        if (dir !== lastDir) {
+          html += "<div class='tnode' style='font-weight:600;color:#42536e'><span class='fi'>▾</span>" + esc(dir) + "</div>";
+          lastDir = dir;
+        }
+      }
+      const size = new Blob([p.files[path]]).size;
+      html += "<div class='tnode" + (path === currentFile ? " active" : "") + "' data-file='" + esc(path) + "' style='padding-left:" + (parts.length > 1 ? 20 : 8) + "px'>" +
+        "<span class='fi'>" + (path.endsWith(".html") ? "◧" : path.endsWith(".css") ? "◈" : path.endsWith(".js") ? "◉" : path.endsWith(".md") ? "▤" : "▫") + "</span>" +
+        "<span>" + esc(parts[parts.length - 1]) + "</span><span class='sz'>" + (size > 1024 ? (size / 1024).toFixed(1) + "k" : size + "b") + "</span></div>";
+    });
+    tree.innerHTML = html;
+    $("#treeCount").textContent = paths.length + " files";
+    $$(".tnode[data-file]", tree).forEach(n => n.addEventListener("click", () => { currentFile = n.dataset.file; renderTree(); loadFile(currentFile); updatePreview(); }));
+  }
+
+  function loadFile(path) {
+    const p = project();
+    const area = $("#codeArea");
+    if (!p || !path || !area) return;
+    area.value = p.files[path] != null ? p.files[path] : "";
+    $("#openFileName").textContent = path;
+    syncGutter();
+  }
+  function syncGutter() {
+    const area = $("#codeArea"), g = $("#gutter");
+    if (!area || !g) return;
+    const n = area.value.split("\n").length;
+    let out = "";
+    for (let i = 1; i <= n; i++) out += i + "\n";
+    g.textContent = out;
+    g.scrollTop = area.scrollTop;
+  }
+  function saveCurrentFile() {
+    const p = project();
+    if (!p || !currentFile) return;
+    p.files[currentFile] = $("#codeArea").value;
+    p.updated = now();
+    save();
+    $("#editorStatus").textContent = "saved " + time(now());
+    $("#editorStatus").className = "tag live";
+    renderTree();
+    updatePreview();
+    log("info", "editor", "Saved " + currentFile + " in " + p.name);
+    toast("Saved " + currentFile, "ok");
+  }
+
+  function buildPreview(p) {
+    if (!p) return "<p style='font-family:sans-serif;padding:20px;color:#888'>No project selected.</p>";
+    const index = p.files["index.html"] || p.files["Index.html"];
+    if (!index) {
+      return "<div style='font-family:system-ui;padding:24px;color:#5d6d87'><h3 style='margin:0 0 6px'>No index.html</h3><p style='font-size:13px'>Create an <code>index.html</code> file to preview this project.</p></div>";
+    }
+    let html = index;
+    html = html.replace(/<link[^>]*href=["']([^"']+)["'][^>]*>/gi, (m, href) => {
+      const key = href.replace(/^\.?\//, "");
+      return p.files[key] != null ? "<style>\n" + p.files[key] + "\n</style>" : m;
+    });
+    html = html.replace(/<script[^>]*src=["']([^"']+)["'][^>]*>\s*<\/script>/gi, (m, src) => {
+      const key = src.replace(/^\.?\//, "");
+      return p.files[key] != null ? "<script>\n" + p.files[key].replace(/<\/script>/gi, "<\\/script>") + "\n<\/script>" : m;
+    });
+    return html;
+  }
+  function updatePreview() {
+    const f = $("#previewFrame");
+    if (!f) return;
+    f.srcdoc = buildPreview(project());
+  }
+
+  /* ---------------------------- deploy ---------------------------- */
+  function deployProject(id) {
+    const p = S.projects.find(x => x.id === id) || project();
+    if (!p) { toast("No project to deploy.", "err"); return; }

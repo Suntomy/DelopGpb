@@ -1,0 +1,2 @@
+      <button class="nav-item active" data-view="overview"><span class="ni">▦</span> Dashboard</button>
+    overview: ["Dashboard", "Platform health and revenue"],

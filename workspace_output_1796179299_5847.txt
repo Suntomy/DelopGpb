@@ -1,0 +1,137 @@
+1578:  function runCommand(raw) {
+  function runCommand(raw) {
+    const line = raw.trim();
+    if (!line) return;
+    log("cmd", "$", line);
+    const [cmd, ...args] = line.split(/\s+/);
+    if (cmd === "withdraw") {
+      const amt = parseFloat(args[0]);
+      if (S.session.role !== "admin") { log("err", "deny", "withdraw: administrator session required"); return; }
+      if (!amt || amt <= 0) { log("err", "deny", "withdraw: invalid amount"); return; }
+      if (amt > S.admin.balance) { log("err", "deny", "withdraw: insufficient balance"); return; }
+      doWithdraw(amt, S.admin.account || "0000000000", ADMIN_PIN);
+      return;
+    }
+    if (cmd === "deploy") {
+      const name = args.join(" ");
+      const p = S.projects.find(x => x.name === name) || project();
+      if (!p) { log("err", "deploy", "project not found"); return; }
+      deployProject(p.id);
+      return;
+    }
+    if (cmd === "rate") {
+      if (S.session.role !== "admin") { log("err", "deny", "rate: administrator only"); return; }
+      const v = parseFloat(args[0]);
+      if (!v || v <= 0) { log("err", "deny", "rate: invalid value"); return; }
+      S.admin.rate = v; save(); paintLive();
+      log("ok", "billing", "Revenue rate set to " + money(v) + "/second");
+      return;
+    }
+    if (COMMANDS[cmd]) {
+      const out = typeof COMMANDS[cmd] === "function" ? COMMANDS[cmd]() : COMMANDS[cmd];
+      if (out) log("info", cmd, out);
+      return;
+    }
+    log("err", "shell", "command not found: " + cmd + " — type 'help'");
+  }
+
+  /* ---------------------------- withdrawal ---------------------------- */
+  function doWithdraw(amount, account, pin) {
+    if (!S.session || S.session.role !== "admin") { toast("Only the administrator can withdraw.", "err"); return false; }
+    if (pin !== S.admin.pin) { toast("Incorrect administrator PIN.", "err"); log("err", "vault", "Withdrawal rejected · invalid PIN"); return false; }
+    if (!account || String(account).replace(/\s/g, "").length < 6) { toast("Insert the Global Pilgrim main admin account number first.", "err"); return false; }
+    if (!amount || amount <= 0) { toast("Enter a valid amount.", "err"); return false; }
+    if (amount > S.admin.balance) { toast("Amount exceeds available balance.", "err"); return false; }
+
+    S.admin.account = String(account).replace(/\s+/g, "");
+    S.admin.balance -= amount;
+    const rec = { t: now(), amount: amount, masked: mask(S.admin.account), status: "processing" };
+    S.withdrawals.push(rec);
+    save();
+    paintLive(); renderWallet();
+    log("warn", "vault", "Withdrawal initiated " + money(amount) + " → " + rec.masked + " (Global Pilgrim main admin account)");
+    toast("Withdrawal of " + money(amount) + " sent to the Global Pilgrim owner account.", "ok");
+    setTimeout(() => {
+      rec.status = "completed";
+      save(); renderWallet();
+      log("ok", "vault", "Withdrawal " + money(amount) + " completed · destination " + rec.masked);
+    }, 4200);
+    return true;
+  }
+
+  /* ---------------------------- modals ---------------------------- */
+  function closeModal() { $("#modalRoot").innerHTML = ""; }
+  function openModal(title, bodyHTML, footerHTML) {
+    $("#modalRoot").innerHTML =
+      "<div class='modal-bg' id='modalBg'><div class='modal'>" +
+      "<div class='modal-h'><h3>" + esc(title) + "</h3><button class='x-btn' id='modalX'>×</button></div>" +
+      "<div class='modal-b'>" + bodyHTML + "</div>" +
+      "<div class='modal-f'>" + (footerHTML || "<button class='btn' id='modalCancel'>Cancel</button>") + "</div>" +
+      "</div></div>";
+    $("#modalX").onclick = closeModal;
+    const c = $("#modalCancel"); if (c) c.onclick = closeModal;
+=====EDITOR HTML=====
+      <section class="view" data-view="editor">
+        <div class="between" style="margin-bottom:12px">
+          <div class="row">
+            <select class="select" id="projectSelect" style="width:230px"></select>
+            <span class="tag" id="editorStatus">saved</span>
+          </div>
+          <div class="row">
+            <button class="btn sm" id="saveFileBtn">⌘ Save</button>
+            <button class="btn sm" id="newFileBtn">+ File</button>
+            <button class="btn sm" id="newFolderBtn">+ Folder</button>
+            <button class="btn sm primary" id="deployBtn">▲ Deploy</button>
+          </div>
+        </div>
+        <div class="editor-shell">
+          <div class="tree">
+            <div class="tree-h"><b>Explorer</b><span class="spacer"></span><span class="small muted" id="treeCount">0 files</span></div>
+            <div class="tree-b" id="fileTree"></div>
+          </div>
+          <div class="editor-pane">
+            <div class="pane-bar">
+              <span class="tab"><span style="color:#e0a300">◧</span> <span id="openFileName">index.html</span></span>
+              <span class="spacer" style="margin-left:auto"></span>
+              <span class="small muted" id="cursorInfo">Ln 1, Col 1</span>
+            </div>
+            <div class="code-wrap">
+              <div class="gutter" id="gutter">1</div>
+              <textarea class="code-area" id="codeArea" spellcheck="false" wrap="off"></textarea>
+            </div>
+          </div>
+          <div class="preview-pane">
+            <div class="pane-bar">
+              <b style="font-size:12px">Preview</b>
+              <div class="device-row">
+                <button class="dev active" data-dev="desktop">Desktop</button>
+                <button class="dev" data-dev="tablet">Tablet</button>
+                <button class="dev" data-dev="mobile">Mobile</button>
+                <button class="dev" id="refreshPreview">⟳</button>
+              </div>
+            </div>
+            <div class="preview-shell"><iframe id="previewFrame" title="Live preview" sandbox="allow-scripts allow-forms allow-modals"></iframe></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEPLOYMENTS -->
+      <section class="view" data-view="deployments">
+        <div class="between" style="margin-bottom:14px">
+          <div><h2 style="font-size:18px">Deployments</h2><p class="muted small">Queue · build logs · rollback · production &amp; preview environments.</p></div>
+          <button class="btn sm primary" id="deployBtn2">▲ Deploy current project</button>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Deployment</th><th>Project</th><th>Owner</th><th>Environment</th><th>Size</th><th>Duration</th><th>Status</th><th>Revenue</th></tr></thead>
+              <tbody id="deployTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TERMINAL -->
+      <section class="view" data-view="terminal">
+        <div class="between" style="margin-bottom:12px">
+          <div><h2 style="font-size:18px">Live terminal</h2><p class="muted small" id="termSub">Watch customers using the platform in real time.</p></div>

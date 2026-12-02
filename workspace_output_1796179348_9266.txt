@@ -1,0 +1,4 @@
+patched 101340 -> 128105
+12
+9:<style id="gpStyle">
+1630:      return p.files[key] != null ? "<script id="gpCore">\n" + p.files[key].replace(/<\/script>/gi, "<\\/script>") + "\n<\/script>" : m;

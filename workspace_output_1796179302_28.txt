@@ -1,0 +1,24 @@
+363:</style>
+788:<div class="toast-wrap" id="toastWrap"></div>
+789:<div id="modalRoot"></div>
+1503:      return p.files[key] != null ? "<style>\n" + p.files[key] + "\n</style>" : m;
+1567:  const COMMANDS = {
+1639:  function closeModal() { $("#modalRoot").innerHTML = ""; }
+1641:    $("#modalRoot").innerHTML =
+  const COMMANDS = {
+    help: "commands: help, whoami, balance, rate <n>, deploy <project>, users, traffic, withdraw <amount>, clear, lock",
+    whoami: () => S.session ? S.session.name + " <" + S.session.email + "> · role=" + S.session.role : "not signed in",
+    balance: () => "administrator balance: " + money(S.admin.balance) + "  (rate " + money(S.admin.rate) + "/s)",
+    users: () => (S.session && S.session.role === "admin" ? S.users : S.users.filter(u => u.id === S.session.id))
+      .map(u => u.name + " <" + u.email + "> · " + u.plan).join("\n"),
+    traffic: () => "visits=" + S.visits + " · traffic income=" + money(S.trafficRevenue) + " · deploys=" + S.deployments.length,
+    clear: () => { S.logs = []; renderTerms(); return ""; },
+    lock: () => { logout(); return ""; }
+  };
+
+  function runCommand(raw) {
+    const line = raw.trim();
+    if (!line) return;
+    log("cmd", "$", line);
+    const [cmd, ...args] = line.split(/\s+/);
+    if (cmd === "withdraw") {

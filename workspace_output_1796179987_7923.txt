@@ -1,0 +1,10 @@
+  [0] button "CustomerBuild & deploy"
+  [1] button "AdministratorOwner console"
+  [2] input
+  [3] input type="password"
+  [4] button type="submit" "Sign in to workspace"
+  [5] button type="button" "Administrator · Owner consoleadmin / pilgrim2025
+  [6] button type="button" "Customer · Demo workspacedemo@pilgrim.gp / demo1234"
+  [7] a "Explore the platform first →"
+  [8] a "Platform" -> #features
+  [9] a "Deploy" -> #features

@@ -1,0 +1,6 @@
+908:<script>
+    html = html.replace(/<script[^>]*src=["']([^"']+)["'][^>]*>\s*<\/script>/gi, (m, src) => {
+      const key = src.replace(/^\.?\//, "");
+      return p.files[key] != null ? "<script id="gpCore">\n" + p.files[key].replace(/<\/script>/gi, "<\\/script>") + "\n<\/script>" : m;
+    });
+    return html;

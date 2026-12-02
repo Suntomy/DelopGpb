@@ -1,0 +1,72 @@
+=== BROWSER STATE ===
+URL: http://localhost:8091/index.html
+Title: Global Pilgrim Cloud — Build, Convert, Deploy
+Result: Navigated to http://localhost:8091/index.html (title: Global Pilgrim Cloud — Build, Convert, Deploy, status: 200)
+
+Interactive elements (11):
+  [12] button "▦ Overview"
+  [13] button "◧ Projects"
+  [14] button "⌘ Code editor"
+  [15] button "▲ Deployments"
+  [16] button "▮ Live terminal LIVE"
+  [17] button "☁ Networks"
+  [18] button "⚙ ConsoleNinja BOT"
+  [21] button "⏻"
+  [23] button "Open full →"
+  [24] button "View all →"
+  [25] button "+ New"
+
+Accessibility tree:
+Page text: GP Global Pilgrim Cloud Console WORKSPACE ▦ Overview ◧ Projects ⌘ Code editor ▲ Deployments OPERATIONS ▮ Live terminal LIVE ☁ Networks ⚙ ConsoleNinja BOT TP Test Pilgrim Customer · Starter ⏻ Overview Platform health and revenue Live TP ▲ MY DEPLOYMENTS 1 live production environments ◧ MY PROJECTS 2 25 GB deploy capacity each ▤ SERVER UPTIME 99.98% Healthy · 4 regions Traffic trend last 12 intervals accruing Live terminal Open full → gp-monitor — global 02:44:21buildSecurity scan passed · 0 vulnerabilities 02:44:22buildBundling assets · minifying CSS/JS 02:44:23buildPublished to https://broken-demo.globalpilgrim.app · SSL active 02:44:24trafficGET https://broken-demo.globalpilgrim.app/ 200 · 137.141.65.171 · lhr 02:44:24trafficGET https://broken-demo.globalpilgrim.app/blog/deploy-fast 200 · 23.90.58.245 · iad 02:44:25deployDeployment d_k4i5qnn is live · 54s 02:44:43trafficVisitor session opened · 69.53.231.240 traffic income 02:44:43bootGlobal Pilgrim Cloud edge online · 4 regions · runtime v2.4.0 02:44:43sessionCustomer workspace loaded · test.pilgrim@example.com Recent deployments View all → PROJECT OWNER SIZE STATUS broken-demo Test Pilgrim 0.02 GB live Your projects + New PROJECT FILES UPDATED test-pilgrim-site 4 7m ago broken-demo 4 18s ago ✓ Welcome to your workspace, Test.
+
+Screenshot: /workspace/.screenshots/step_076.png
+Use see-image to view: /workspace/.screenshots/step_076.png
+=== END ===
+=== BROWSER STATE ===
+URL: http://localhost:8091/index.html
+Title: Global Pilgrim Cloud — Build, Convert, Deploy
+Result: Waited 3s
+
+Interactive elements (11):
+  [12] button "▦ Overview"
+  [13] button "◧ Projects"
+  [14] button "⌘ Code editor"
+  [15] button "▲ Deployments"
+  [16] button "▮ Live terminal LIVE"
+  [17] button "☁ Networks"
+  [18] button "⚙ ConsoleNinja BOT"
+  [21] button "⏻"
+  [23] button "Open full →"
+  [24] button "View all →"
+  [25] button "+ New"
+
+Accessibility tree:
+Page text: GP Global Pilgrim Cloud Console WORKSPACE ▦ Overview ◧ Projects ⌘ Code editor ▲ Deployments OPERATIONS ▮ Live terminal LIVE ☁ Networks ⚙ ConsoleNinja BOT TP Test Pilgrim Customer · Starter ⏻ Overview Platform health and revenue Live TP ▲ MY DEPLOYMENTS 1 live production environments ◧ MY PROJECTS 2 25 GB deploy capacity each ▤ SERVER UPTIME 99.98% Healthy · 4 regions Traffic trend last 12 intervals accruing Live terminal Open full → gp-monitor — global 02:44:23buildPublished to https://broken-demo.globalpilgrim.app · SSL active 02:44:24trafficGET https://broken-demo.globalpilgrim.app/ 200 · 137.141.65.171 · lhr 02:44:24trafficGET https://broken-demo.globalpilgrim.app/blog/deploy-fast 200 · 23.90.58.245 · iad 02:44:25deployDeployment d_k4i5qnn is live · 54s 02:44:43trafficVisitor session opened · 69.53.231.240 traffic income 02:44:43bootGlobal Pilgrim Cloud edge online · 4 regions · runtime v2.4.0 02:44:43sessionCustomer workspace loaded · test.pilgrim@example.com 02:44:46trafficGET https://buildlab-site.globalpilgrim.app/assets/hero.webp 200 · 99.243.12.205 · fra 02:44:46trafficGET https://broken-demo.globalpilgrim.app/blog/deploy-fast 200 · 112.84.192.119 · sin Recent deployments View all → PROJECT OWNER SIZE STATUS broken-demo Test Pilgrim 0.02 GB live Your projects + New PROJECT FILES UPDATED test-pilgrim-site 5 1s ago broken-demo 4 1s ago
+
+Screenshot: /workspace/.screenshots/step_077.png
+Use see-image to view: /workspace/.screenshots/step_077.png
+=== END ===
+=== BROWSER STATE ===
+URL: http://localhost:8091/index.html
+Title: Global Pilgrim Cloud — Build, Convert, Deploy
+Result: JS result: {"frozen":true,"ninja":"object","lock":true,"unlockProject":false}
+
+Interactive elements (11):
+  [12] button "▦ Overview"
+  [13] button "◧ Projects"
+  [14] button "⌘ Code editor"
+  [15] button "▲ Deployments"
+  [16] button "▮ Live terminal LIVE"
+  [17] button "☁ Networks"
+  [18] button "⚙ ConsoleNinja BOT"
+  [21] button "⏻"
+  [23] button "Open full →"
+  [24] button "View all →"
+  [25] button "+ New"
+
+Accessibility tree:
+Page text: GP Global Pilgrim Cloud Console WORKSPACE ▦ Overview ◧ Projects ⌘ Code editor ▲ Deployments OPERATIONS ▮ Live terminal LIVE ☁ Networks ⚙ ConsoleNinja BOT TP Test Pilgrim Customer · Starter ⏻ Overview Platform health and revenue Live TP ▲ MY DEPLOYMENTS 1 live production environments ◧ MY PROJECTS 2 25 GB deploy capacity each ▤ SERVER UPTIME 99.98% Healthy · 4 regions Traffic trend last 12 intervals accruing Live terminal Open full → gp-monitor — global 02:44:23buildPublished to https://broken-demo.globalpilgrim.app · SSL active 02:44:24trafficGET https://broken-demo.globalpilgrim.app/ 200 · 137.141.65.171 · lhr 02:44:24trafficGET https://broken-demo.globalpilgrim.app/blog/deploy-fast 200 · 23.90.58.245 · iad 02:44:25deployDeployment d_k4i5qnn is live · 54s 02:44:43trafficVisitor session opened · 69.53.231.240 traffic income 02:44:43bootGlobal Pilgrim Cloud edge online · 4 regions · runtime v2.4.0 02:44:43sessionCustomer workspace loaded · test.pilgrim@example.com 02:44:46trafficGET https://buildlab-site.globalpilgrim.app/assets/hero.webp 200 · 99.243.12.205 · fra 02:44:46trafficGET https://broken-demo.globalpilgrim.app/blog/deploy-fast 200 · 112.84.192.119 · sin Recent deployments View all → PROJECT OWNER SIZE STATUS broken-demo Test Pilgrim 0.02 GB live Your projects + New PROJECT FILES UPDATED test-pilgrim-site 5 1s ago broken-demo 4 1s ago
+
+Screenshot: /workspace/.screenshots/step_078.png
+Use see-image to view: /workspace/.screenshots/step_078.png
+=== END ===

@@ -1,0 +1,2 @@
+JS OK
+Result: JS result: {"gate":true,"cover":false,"app":false}

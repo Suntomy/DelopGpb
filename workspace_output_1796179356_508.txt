@@ -1,0 +1,3 @@
+ok
+9:<style id="gpStyle">
+908:<script id="gpCore">

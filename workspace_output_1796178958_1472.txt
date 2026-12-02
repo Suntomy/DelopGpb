@@ -1,0 +1,46 @@
+=== BROWSER STATE ===
+URL: http://localhost:8091/index.html
+Title: Global Pilgrim Cloud — Build, Convert, Deploy
+Result: Navigated to http://localhost:8091/index.html (title: Global Pilgrim Cloud — Build, Convert, Deploy, status: 200)
+
+Interactive elements (10):
+  [12] button "▦ Overview"
+  [13] button "◧ Projects"
+  [14] button "⌘ Code editor"
+  [15] button "▲ Deployments"
+  [16] button "▮ Live terminal LIVE"
+  [17] button "☁ Networks"
+  [20] button "⏻"
+  [22] button "Open full →"
+  [23] button "View all →"
+  [24] button "+ New"
+
+Accessibility tree:
+Page text: GP Global Pilgrim Cloud Console WORKSPACE ▦ Overview ◧ Projects ⌘ Code editor ▲ Deployments OPERATIONS ▮ Live terminal LIVE ☁ Networks DC Demo Customer Customer · Pro ⏻ Overview Platform health and revenue Live DC ▤ SERVER UPTIME 99.98% Healthy · 4 regions Revenue stream last 12 intervals accruing Live terminal Open full → gp-monitor — global 02:35:33trafficGET https://buildlab-site.globalpilgrim.app/blog/deploy-fast 200 · 41.231.213.193 · lag · +$0.42 02:35:35authOlawale Abdul-Ganiyu Adeshina signed out 02:35:45authCustomer Demo Customer signed in from 149.126.113.247 02:35:45sessionCustomer workspace loaded · demo@pilgrim.io 02:35:47trafficGET https://buildlab-site.globalpilgrim.app/pricing 200 · 191.249.15.30 · lhr · +$0.42 02:35:51trafficGET https://pilgrim-starter.globalpilgrim.app/ 200 · 96.126.183.31 · fra · +$0.42 02:35:59trafficVisitor session opened · 99.162.115.233 · +$0.42 traffic income 02:35:59bootGlobal Pilgrim Cloud edge online · 4 regions · runtime v2.4.0 02:35:59sessionCustomer workspace loaded · demo@pilgrim.io Recent deployments View all → PROJECT OWNER SIZE STATUS pilgrim-starter Demo Customer 0.02 GB live pilgrim-starter Demo Customer 2.4 GB live Your projects + New PROJECT FILES UPDATED pilgrim-starter 4 40s ago ✓ Welcome to your workspace, Demo.
+
+Screenshot: /workspace/.screenshots/step_034.png
+Use see-image to view: /workspace/.screenshots/step_034.png
+=== END ===
+=== BROWSER STATE ===
+URL: http://localhost:8091/index.html
+Title: Global Pilgrim Cloud — Build, Convert, Deploy
+Result: ERROR: screenshot failed — Error: Unsupported screenshot mime type for path "/workspace/.screenshots/cust1": None
+
+Interactive elements (10):
+  [12] button "▦ Overview"
+  [13] button "◧ Projects"
+  [14] button "⌘ Code editor"
+  [15] button "▲ Deployments"
+  [16] button "▮ Live terminal LIVE"
+  [17] button "☁ Networks"
+  [20] button "⏻"
+  [22] button "Open full →"
+  [23] button "View all →"
+  [24] button "+ New"
+
+Accessibility tree:
+Page text: GP Global Pilgrim Cloud Console WORKSPACE ▦ Overview ◧ Projects ⌘ Code editor ▲ Deployments OPERATIONS ▮ Live terminal LIVE ☁ Networks DC Demo Customer Customer · Pro ⏻ Overview Platform health and revenue Live DC ▤ SERVER UPTIME 99.98% Healthy · 4 regions Revenue stream last 12 intervals accruing Live terminal Open full → gp-monitor — global 02:35:45authCustomer Demo Customer signed in from 149.126.113.247 02:35:45sessionCustomer workspace loaded · demo@pilgrim.io 02:35:47trafficGET https://buildlab-site.globalpilgrim.app/pricing 200 · 191.249.15.30 · lhr · +$0.42 02:35:51trafficGET https://pilgrim-starter.globalpilgrim.app/ 200 · 96.126.183.31 · fra · +$0.42 02:35:59trafficVisitor session opened · 99.162.115.233 · +$0.42 traffic income 02:35:59bootGlobal Pilgrim Cloud edge online · 4 regions · runtime v2.4.0 02:35:59sessionCustomer workspace loaded · demo@pilgrim.io 02:36:01trafficGET https://buildlab-site.globalpilgrim.app/api/health 200 · 34.197.188.213 · fra · +$0.42 02:36:01trafficGET https://pilgrim-starter.globalpilgrim.app/dashboard 200 · 27.30.116.235 · lhr · +$0.42 Recent deployments View all → PROJECT OWNER SIZE STATUS pilgrim-starter Demo Customer 0.02 GB live pilgrim-starter Demo Customer 2.4 GB live Your projects + New PROJECT FILES UPDATED pilgrim-starter 4 40s ago ✓ Welcome to your workspace, Demo.
+
+Screenshot: /workspace/.screenshots/step_035.png
+Use see-image to view: /workspace/.screenshots/step_035.png
+=== END ===

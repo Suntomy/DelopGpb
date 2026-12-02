@@ -1,0 +1,66 @@
+=== BROWSER STATE ===
+URL: http://localhost:8091/index.html
+Title: Global Pilgrim Cloud — Build, Convert, Deploy
+Result: JS result: (undefined)
+
+Interactive elements (9):
+  [12] button "▦ Overview"
+  [13] button "◧ Projects"
+  [14] button "⌘ Code editor"
+  [15] button "▲ Deployments"
+  [16] button "▮ Live terminal LIVE"
+  [17] button "☁ Networks"
+  [18] button "⚙ ConsoleNinja BOT"
+  [21] button "⏻"
+  [44] button "▲ Deploy current project"
+
+Accessibility tree:
+Page text: GP Global Pilgrim Cloud Console WORKSPACE ▦ Overview ◧ Projects ⌘ Code editor ▲ Deployments OPERATIONS ▮ Live terminal LIVE ☁ Networks ⚙ ConsoleNinja BOT TP Test Pilgrim Customer · Starter ⏻ Deployments Build queue, history and rollback Live TP Deployments Queue · build logs · rollback · production & preview environments. ▲ Deploy current project DEPLOYMENT PROJECT OWNER ENVIRONMENT SIZE DURATION STATUS REVENUE d_k4i5qnn broken-demo Test Pilgrim production 0.02 GB 54s live $250.00
+
+Screenshot: /workspace/.screenshots/step_073.png
+Use see-image to view: /workspace/.screenshots/step_073.png
+=== END ===
+=== BROWSER STATE ===
+URL: http://localhost:8091/index.html
+Title: Global Pilgrim Cloud — Build, Convert, Deploy
+Result: Waited 1s
+
+Interactive elements (9):
+  [12] button "▦ Overview"
+  [13] button "◧ Projects"
+  [14] button "⌘ Code editor"
+  [15] button "▲ Deployments"
+  [16] button "▮ Live terminal LIVE"
+  [17] button "☁ Networks"
+  [18] button "⚙ ConsoleNinja BOT"
+  [21] button "⏻"
+  [44] button "▲ Deploy current project"
+
+Accessibility tree:
+Page text: GP Global Pilgrim Cloud Console WORKSPACE ▦ Overview ◧ Projects ⌘ Code editor ▲ Deployments OPERATIONS ▮ Live terminal LIVE ☁ Networks ⚙ ConsoleNinja BOT TP Test Pilgrim Customer · Starter ⏻ Deployments Build queue, history and rollback Live TP Deployments Queue · build logs · rollback · production & preview environments. ▲ Deploy current project DEPLOYMENT PROJECT OWNER ENVIRONMENT SIZE DURATION STATUS REVENUE d_k4i5qnn broken-demo Test Pilgrim production 0.02 GB 54s live $250.00
+
+Screenshot: /workspace/.screenshots/step_074.png
+Use see-image to view: /workspace/.screenshots/step_074.png
+=== END ===
+=== BROWSER STATE ===
+URL: http://localhost:8091/index.html
+Title: Global Pilgrim Cloud — Build, Convert, Deploy
+Result: JS result: {"hacked":true,"scripts":1,"tampers":1}
+
+Interactive elements (9):
+  [12] button "▦ Overview"
+  [13] button "◧ Projects"
+  [14] button "⌘ Code editor"
+  [15] button "▲ Deployments"
+  [16] button "▮ Live terminal LIVE"
+  [17] button "☁ Networks"
+  [18] button "⚙ ConsoleNinja BOT"
+  [21] button "⏻"
+  [44] button "▲ Deploy current project"
+
+Accessibility tree:
+Page text: GP Global Pilgrim Cloud Console WORKSPACE ▦ Overview ◧ Projects ⌘ Code editor ▲ Deployments OPERATIONS ▮ Live terminal LIVE ☁ Networks ⚙ ConsoleNinja BOT TP Test Pilgrim Customer · Starter ⏻ Deployments Build queue, history and rollback Live TP Deployments Queue · build logs · rollback · production & preview environments. ▲ Deploy current project DEPLOYMENT PROJECT OWNER ENVIRONMENT SIZE DURATION STATUS REVENUE d_k4i5qnn broken-demo Test Pilgrim production 0.02 GB 54s live $250.00
+
+Screenshot: /workspace/.screenshots/step_075.png
+Use see-image to view: /workspace/.screenshots/step_075.png
+=== END ===

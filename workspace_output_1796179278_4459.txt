@@ -1,0 +1,131 @@
+
+  /* ---------------------------- navigation ---------------------------- */
+  const TITLES = {
+    overview: ["Overview", "Platform health and revenue"],
+    projects: ["Projects", "Create, import and manage projects"],
+    editor: ["Code editor", "Edit source and preview live"],
+    deployments: ["Deployments", "Build queue, history and rollback"],
+    terminal: ["Live terminal", "Watch customers using the platform"],
+    networks: ["Networks", "External providers and deployment targets"],
+    wallet: ["Admin balance", "Owner-only revenue and withdrawals"],
+    customers: ["Customers", "Accounts using Global Pilgrim servers"]
+  };
+  function switchView(v) {
+    $$(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+    $$(".view").forEach(s => s.classList.toggle("active", s.dataset.view === v));
+    const meta = TITLES[v] || ["Workspace", ""];
+    $("#tbTitle").textContent = meta[0];
+    $("#tbSub").textContent = meta[1];
+    $("#sidebar").classList.remove("open");
+    if (v === "editor") refreshEditor();
+    if (v === "wallet") renderWallet();
+    if (v === "customers") renderCustomers();
+    if (v === "terminal") renderTerms();
+    if (v === "projects") renderProjects();
+    if (v === "deployments") renderDeployments();
+    if (v === "overview") { renderOverview(); }
+    if (v === "networks") renderNetworks();
+  }
+
+  /* ---------------------------- rendering ---------------------------- */
+  function myProjects() {
+    if (!S.session) return [];
+    return S.session.role === "admin" ? S.projects : S.projects.filter(p => p.owner === S.session.id);
+  }
+  function userOf(id) { const u = S.users.find(x => x.id === id); return u ? u.name : id === "admin" ? "Administrator" : "Unknown"; }
+
+  function renderAll() {
+    paintLive(); renderOverview(); renderProjects(); renderDeployments(); renderCustomers();
+    renderWallet(); renderNetworks(); renderTerms(); renderChart(); refreshEditor();
+  }
+
+  function renderChart() {
+    const el = $("#barChart");
+    if (!el) return;
+    const data = S.trafficSeries.slice(-12);
+    const max = Math.max.apply(null, data) || 1;
+    el.innerHTML = data.map((v, i) => '<div class="bar" data-l="' + (i + 1) + '" style="height:' + Math.max(8, (v / max) * 100) + '%" title="' + v + '"></div>').join("");
+  }
+
+  function renderOverview() {
+    renderChart();
+=====TAIL=====
+    $("#clearTermBtn").onclick = () => { S.logs = []; save(); renderTerms(); };
+
+    // wallet
+    $("#saveAcctBtn").onclick = () => {
+      if (!S.session || S.session.role !== "admin") return;
+      const v = $("#wAccount").value.trim();
+      if (v.replace(/\s/g, "").length < 6) { toast("Enter a valid account number.", "err"); return; }
+      S.admin.account = v.replace(/\s+/g, "");
+      save(); renderWallet();
+      $("#wAccount").value = "";
+      log("warn", "vault", "Global Pilgrim main admin account saved · " + mask(S.admin.account));
+      toast("Owner account saved privately.", "ok");
+    };
+    $("#withdrawBtn").onclick = () => {
+      const amt = parseFloat($("#wAmount").value);
+      const acct = $("#wAccount").value.trim() || S.admin.account;
+      const pin = $("#wPin").value;
+      if (doWithdraw(amt, acct, pin)) { $("#wAmount").value = ""; $("#wPin").value = ""; $("#wAccount").value = ""; }
+    };
+
+    // mobile menu
+    $("#menuBtn").onclick = () => $("#sidebar").classList.toggle("open");
+
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+  }
+
+  /* ---------------------------- public API ---------------------------- */
+  window.GP = {
+    openProject(id) { currentProjectId = id; currentFile = null; switchView("editor"); refreshEditor(); },
+    deployProject,
+    removeProject(id) {
+      const p = S.projects.find(x => x.id === id);
+      if (!p) return;
+      openModal("Delete project", "<p class='small muted'>Delete <b>" + esc(p.name) + "</b>? This removes " + Object.keys(p.files).length + " files. A recovery snapshot is kept for 30 days.</p>",
+        "<button class='btn' id='modalCancel'>Cancel</button><button class='btn danger' id='delGo'>Delete project</button>");
+      $("#delGo").onclick = () => {
+        S.projects = S.projects.filter(x => x.id !== id);
+        if (currentProjectId === id) currentProjectId = null;
+        save(); closeModal(); renderProjects(); renderOverview(); refreshEditor();
+        log("warn", "project", "Deleted project " + p.name + " (snapshot retained)");
+        toast("Project deleted.", "info");
+      };
+    },
+    connectNetwork(name) { toast(name + ": OAuth/SSH connection flow is a demo placeholder.", "info"); log("info", "network", "Connection requested for " + name + " · awaiting authorization"); },
+    withdraw: doWithdraw
+  };
+
+  /* ---------------------------- boot ---------------------------- */
+  bind();
+  paintRole();
+  setAuthMode("signin");
+  paintLive();
+  renderChart();
+  renderTerms();
+
+  // count a visitor session on every open / reload
+  S.visits += 1;
+  S.trafficRevenue += TRAFFIC_FEE;
+  S.admin.balance += TRAFFIC_FEE;
+  log("money", "traffic", "Visitor session opened · " + ip() + " · +" + money(TRAFFIC_FEE) + " traffic income");
+  log("sys", "boot", "Global Pilgrim Cloud edge online · 4 regions · runtime v2.4.0");
+  save();
+  paintLive();
+
+  // catch up a little if the tab was closed (the server keeps serving customers)
+  const gap = Math.min(300, Math.max(0, Math.floor((now() - (S.lastSeen || now())) / 1000)));
+  if (gap > 5) {
+    const credit = gap * S.admin.rate;
+    S.admin.balance += credit;
+    log("info", "billing", "Server served " + gap + "s while you were away · +" + money(credit));
+    paintLive();
+  }
+  S.lastSeen = now();
+
+  if (S.session) enterApp();
+})();
+</script>
+</body>
+</html>

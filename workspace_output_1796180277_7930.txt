@@ -1,0 +1,2 @@
+JS OK
+Result: JS result: {"app":true,"view":"overview","title":"Dashboard","who":"Demo Customer"}

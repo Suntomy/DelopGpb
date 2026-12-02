@@ -1,0 +1,4 @@
+  [6] button "CustomerBuild & deploy"
+  [9] input
+  [10] input type="password"
+  [11] button type="submit" "Sign in to workspace"

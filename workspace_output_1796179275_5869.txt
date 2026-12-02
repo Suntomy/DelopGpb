@@ -1,0 +1,69 @@
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <span class="mark">GP</span>
+      <div><strong style="display:block;font-size:13.5px">Global Pilgrim</strong><small style="font-size:10.5px;color:var(--muted)">Cloud Console</small></div>
+    </div>
+    <nav class="sb-nav" id="sbNav">
+      <div class="sb-label">Workspace</div>
+      <button class="nav-item active" data-view="overview"><span class="ni">▦</span> Overview</button>
+      <button class="nav-item" data-view="projects"><span class="ni">◧</span> Projects</button>
+      <button class="nav-item" data-view="editor"><span class="ni">⌘</span> Code editor</button>
+      <button class="nav-item" data-view="deployments"><span class="ni">▲</span> Deployments</button>
+      <div class="sb-label">Operations</div>
+      <button class="nav-item" data-view="terminal"><span class="ni">▮</span> Live terminal <span class="pill" id="navLive">LIVE</span></button>
+      <button class="nav-item" data-view="networks"><span class="ni">☁</span> Networks</button>
+      <div class="sb-label admin-only">Owner</div>
+      <button class="nav-item admin-only" data-view="wallet"><span class="ni">◈</span> Admin balance</button>
+      <button class="nav-item admin-only" data-view="customers"><span class="ni">☺</span> Customers</button>
+    </nav>
+    <div class="sb-foot">
+      <div class="user-chip">
+        <div class="avatar" id="sbAvatar">GP</div>
+        <div style="min-width:0">
+          <b id="sbName">Guest</b>
+          <span id="sbRole">—</span>
+        </div>
+        <button class="btn ghost sm" id="logoutBtn" title="Sign out" style="margin-left:auto;padding:4px 8px">⏻</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn ghost sm" id="menuBtn" style="display:none">☰</button>
+      <div>
+        <div class="tb-title" id="tbTitle">Overview</div>
+        <div class="tb-sub" id="tbSub">Platform health and revenue</div>
+      </div>
+      <div class="tb-right">
+        <span class="live-pill"><i></i> Live</span>
+        <div class="balance-pill admin-only" id="topBalance" title="Administrator balance">
+          <span class="bico">$</span>
+          <div><b data-live="balance">$0.00</b><span>admin balance</span></div>
+        </div>
+        <div class="avatar green" id="tbAvatar">GP</div>
+      </div>
+    </header>
+
+    <div class="views">
+
+      <!-- OVERVIEW -->
+      <section class="view active" data-view="overview">
+        <div class="grid g4" style="margin-bottom:14px">
+          <div class="kpi money admin-only">
+            <div class="k-top"><span class="k-ico">◈</span> Admin balance</div>
+            <div class="k-val" data-live="balance">$0.00</div>
+            <div class="k-foot"><span class="trend" data-live="rate">+$100.00</span> / second</div>
+          </div>
+          <div class="kpi accent admin-only">
+            <div class="k-top"><span class="k-ico">▲</span> Deploy revenue</div>
+            <div class="k-val" data-live="deployRev">$0.00</div>
+            <div class="k-foot"><span class="trend" data-live="deployCount">0</span> deployments billed</div>
+=====ROUTER=====
+191:.views{padding:20px 22px 40px;max-width:1440px;width:100%}
+192:.view{display:none;animation:fade .22s ease}
+193:.view.active{display:block}
+354:  .views{padding:14px}
+1253:    $$(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+1254:    $$(".view").forEach(s => s.classList.toggle("active", s.dataset.view === v));
+1743:    $$(".nav-item").forEach(b => b.onclick = () => switchView(b.dataset.view));

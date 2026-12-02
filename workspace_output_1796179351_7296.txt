@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+AssertionError
+1630:      return p.files[key] != null ? "<script id="gpCore">\n" + p.files[key].replace(/<\/script>/gi, "<\\/script>") + "\n<\/script>" : m;

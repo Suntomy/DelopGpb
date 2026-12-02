@@ -1,0 +1,10 @@
+971:function save() { localStorage.setItem("gp_tasks", JSON.stringify(tasks)); render(); }
+1027:  function load() {
+1036:  function save() { S.lastSeen = now(); try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }
+1040:  function log(type, tag, msg) {
+1072:  function toast(msg, kind) {
+1463:  function loadFile(path) {
+1480:  function saveCurrentFile() {
+=====
+sed: -e expression #1, char 5: unknown command: `
+'

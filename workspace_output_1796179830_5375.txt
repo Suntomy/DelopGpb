@@ -1,0 +1,52 @@
+1414:      const cp = $("#cKpiProj"); if (cp) cp.textContent = S.projects.filter(p => p.owner === S.session.id).length;
+1416:    const all = S.session && S.session.role === "admin" ? S.deployments : S.deployments.filter(d => d.owner === S.session.id);
+1464:    const list = S.session && S.session.role === "admin" ? S.deployments : S.deployments.filter(d => d.owner === S.session.id);
+1476:    if (!tb || !S.session || S.session.role !== "admin") return;
+1490:    if (!S.session || S.session.role !== "admin") return;
+1646:    if (S.session.role !== "admin" && p.owner !== S.session.id) { toast("You can only deploy your own projects.", "err"); return; }
+1693:    whoami: () => S.session ? S.session.name + " <" + S.session.email + "> · role=" + S.session.role : "not signed in",
+1695:    users: () => (S.session && S.session.role === "admin" ? S.users : S.users.filter(u => u.id === S.session.id))
+1709:      if (S.session.role !== "admin") { log("err", "deny", "withdraw: administrator session required"); return; }
+1733:      if (S.session.role !== "admin") { log("err", "deny", "rate: administrator only"); return; }
+1750:    if (!S.session || S.session.role !== "admin") { toast("Only the administrator can withdraw.", "err"); return false; }
+1802:        id, owner: S.session.id, name: slug(name),
+1848:      const p = { id: uid("p"), owner: S.session.id, name: slug(base), files: JSON.parse(JSON.stringify(TPL_BLANK)), updated: now(), domain: slug(base) + ".globalpilgrim.app" };
+1938:      if (!S.session || S.session.role !== "admin") return;
+2119:      const isAdmin = S.session && S.session.role === "admin";
+2120:      const deps = isAdmin ? S.deployments : S.deployments.filter(function (d) { return S.session && d.owner === S.session.id; });
+2279:      if (want === false && (!S.session || S.session.role !== "admin")) {
+2308:      setTimeout(function () { if (S.session) run({ fix: true, quiet: true }); }, 2600);
+2309:      setInterval(function () { if (S.session && !busy) run({ fix: true, quiet: true }); }, 90000);
+2366:  if (S.session) enterApp();
+----
+      for (let i = 0; i < s.length; i++) { if (s[i] === "{") d++; else if (s[i] === "}") d--; }
+      return d;
+    }
+
+    /* ------------------------------ scan ------------------------------ */
+    function scan() {
+      const out = [];
+      function add(sev, area, title, detail, fix) {
+        out.push({ sev: sev, area: area, title: title, detail: detail, fix: fix || null });
+      }
+
+      /* platform shell — the web itself */
+      ["#cover", "#app", "#sbNav", ".views"].forEach(function (sel) {
+        if (!document.querySelector(sel)) add("high", "platform", "Missing core node " + sel, "The workspace shell is incomplete and cannot render.", function () { location.reload(); });
+      });
+      ["overview", "projects", "editor", "deployments", "terminal", "networks", "ninja", "wallet", "customers"].forEach(function (v) {
+        if (!document.querySelector('[data-view="' + v + '"]')) add("high", "platform", "View '" + v + "' missing", "A navigation target does not exist in the DOM.", function () { location.reload(); });
+      });
+      const cs = getComputedStyle(document.documentElement);
+      if (!cs.getPropertyValue("--brand").trim()) add("med", "design", "Design token --brand missing", "Brand colour fell back to the browser default.", function () { document.documentElement.style.setProperty("--brand", "#2f6bff"); });
+      if (window.GP && !Object.isFrozen(window.GP)) add("high", "security", "Public API is writable", "Third-party code could override the deploy or withdraw hooks.", function () { Object.freeze(window.GP); });
+      if (!S.admin || typeof S.admin.balance !== "number" || isNaN(S.admin.balance)) add("high", "state", "Administrator state corrupt", "The balance record is not a finite number.", function () { S.admin = S.admin || {}; S.admin.balance = Number(S.admin.balance) || 0; S.admin.rate = Number(S.admin.rate) || RATE_PER_SECOND; save(); paintLive(); });
+      const seen = {}, dups = [];
+      $$("[id]").forEach(function (el) { if (seen[el.id]) dups.push(el.id); seen[el.id] = 1; });
+      if (dups.length) add("low", "platform", "Duplicate element ids", dups.slice(0, 5).join(", "), null);
+      const sig = verify();
+      if (!sig.ok) add("high", "security", "Build signature mismatch", "Loaded source does not match the signed build (" + sig.sig + ").", function () { location.reload(); });
+
+      /* projects hosted here — only what this session may see */
+      myProjects().forEach(function (p) {
+        const f = p.files || {};

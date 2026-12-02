@@ -1,0 +1,46 @@
+  let authRole = "customer";
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    $$(".auth-tabs button").forEach(b => b.classList.toggle("active", b.dataset.auth === mode));
+    const isSignup = mode === "signup";
+    $("#nameField").classList.toggle("hidden", !isSignup);
+    $("#authTitle").textContent = isSignup ? "Create your account" : "Welcome back";
+    $("#authSub").textContent = isSignup ? "Start building on Global Pilgrim Cloud." : "Sign in to your Global Pilgrim workspace.";
+    $("#authSubmit").textContent = isSignup ? "Create account" : "Sign in to workspace";
+    $("#authHint").innerHTML = isSignup
+      ? "Customer accounts get a free subdomain and 25 GB deployment capacity."
+      : "Admin demo · <code>admin</code> / <code>pilgrim2025</code> &nbsp;·&nbsp; Customer · <code>demo@pilgrim.gp</code> / <code>demo1234</code>";
+    $("#authErr").classList.add("hidden");
+    if (isSignup) { authRole = "customer"; paintRole(); }
+  }
+  function paintRole() {
+    $$("#roleToggle button").forEach(b => b.classList.toggle("active", b.dataset.role === authRole));
+    $("#roleToggle").style.opacity = authMode === "signup" ? ".5" : "1";
+    $$("#roleToggle button").forEach(b => b.disabled = authMode === "signup");
+  }
+  function authError(msg) {
+    const e = $("#authErr");
+    e.textContent = msg;
+    e.classList.remove("hidden");
+  }
+
+  function signIn(role, id, pass) {
+    if (role === "admin") {
+      const ok = (id === S.admin.username || id === S.admin.email) && pass === S.admin.password;
+      if (!ok) return authError("Invalid administrator credentials.");
+      S.session = { role: "admin", id: "admin", name: S.admin.owner, email: S.admin.email };
+      log("sys", "auth", "Administrator session opened · owner console unlocked");
+      return enterApp();
+    }
+    const u = S.users.find(x => (x.email.toLowerCase() === id.toLowerCase() || x.name.toLowerCase() === id.toLowerCase()) && x.password === pass);
+    if (!u) return authError("No customer account matches those details.");
+    S.session = { role: "customer", id: u.id, name: u.name, email: u.email };
+    log("ok", "auth", "Customer " + u.name + " signed in from " + ip());
+    enterApp();
+  }
+
+  function signUp(name, email, pass) {
+    if (!name.trim()) return authError("Please enter your full name.");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return authError("Enter a valid email address.");
+    if (pass.length < 6) return authError("Password must be at least 6 characters.");

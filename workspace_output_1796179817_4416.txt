@@ -1,0 +1,101 @@
+.intg-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;
+  border-bottom:1px dashed #e8eef8;font-size:12.3px;color:var(--muted)}
+.intg-row:last-of-type{border:0}
+.intg-row b{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#0b1220;text-align:right}
+.lock-chip{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;
+  padding:3px 8px;border-radius:999px;background:#e7f8f1;color:#0a7a55;border:1px solid #c9efdf;letter-spacing:.03em}
+.lock-chip.off{background:#ffecec;color:#c62828;border-color:#ffd3d3}
+
+</style>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="cover" id="cover">
+  <nav class="cnav">
+    <div class="brand">
+      <span class="mark">GP</span>
+      <div><strong>Global Pilgrim Cloud</strong><small>Cloud &amp; Robotics Platform</small></div>
+    </div>
+    <div class="cnav-links">
+      <a href="#features">Platform</a>
+      <a href="#features">Deploy</a>
+      <a href="#features">Networks</a>
+      <button class="btn sm" id="coverSignInBtn">Sign in</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-copy">
+      <span class="badge"><span class="dot"></span> Owner · Olawale Abdul-Ganiyu Adeshina</span>
+      <h1>Build, convert, host and <span class="grad">deploy</span> from one cloud workspace.</h1>
+      <p class="lede">Global Pilgrim Cloud is a complete development environment — not just a code store. Start from an empty project, write the source, preview it live, convert it into a website, PWA, Android or desktop build, and publish it to any network you own.</p>
+      <div class="chips">
+        <span class="chip">Monaco-grade editor</span>
+        <span class="chip">25 GB deployments</span>
+        <span class="chip">Git repositories</span>
+        <span class="chip">Multi-cloud gateway</span>
+        <span class="chip">Live terminal</span>
+        <span class="chip">AI repair assistant</span>
+      </div>
+      <div class="hero-stats">
+        <div><b id="cvDeploys">0</b><span>Deployments</span></div>
+        <div><b id="cvVisits">0</b><span>Visitors</span></div>
+        <div><b id="cvProjects">0</b><span>Projects</span></div>
+        <div><b>99.98%</b><span>Uptime</span></div>
+      </div>
+    </div>
+
+    <div class="auth-card" id="authCard">
+      <div class="auth-tabs">
+        <button class="active" data-auth="signin">Sign in</button>
+        <button data-auth="signup">Create account</button>
+      </div>
+
+      <div class="auth-head">
+        <h3 id="authTitle">Welcome back</h3>
+        <p id="authSub">Sign in to your Global Pilgrim workspace.</p>
+      </div>
+
+      <div class="auth-err hidden" id="authErr"></div>
+
+      <div class="role-toggle" id="roleToggle">
+        <button class="active" data-role="customer"><b>Customer</b><span>Build &amp; deploy</span></button>
+        <button data-role="admin"><b>Administrator</b><span>Owner console</span></button>
+      </div>
+
+      <form id="authForm" autocomplete="off">
+        <label class="field hidden" id="nameField"><span>Full name</span>
+          <input class="input" id="fName" placeholder="Ada Lovelace" />
+        </label>
+        <label class="field"><span>Email or username</span>
+          <input class="input" id="fEmail" placeholder="you@company.com" />
+        </label>
+        <label class="field"><span>Password</span>
+          <input class="input" id="fPass" type="password" placeholder="••••••••" />
+        </label>
+        <button class="btn primary block" type="submit" id="authSubmit">Sign in to workspace</button>
+      </form>
+
+      <p class="auth-note" id="authHint">Admin demo · <code>admin</code> / <code>pilgrim2025</code> &nbsp;·&nbsp; Customer · <code>demo@pilgrim.gp</code> / <code>demo1234</code></p>
+    </div>
+  </div>
+
+  <div class="features" id="features">
+    <h2>Platform components</h2>
+    <div class="fgrid">
+      <div class="fcard"><div class="ico">◧</div><h4>Project &amp; file manager</h4><p>Unlimited nested folders, drag-and-drop, ZIP import/export, chunked uploads up to 25 GB per deployment.</p></div>
+      <div class="fcard"><div class="ico">⌘</div><h4>Advanced editor</h4><p>HTML, CSS, JS/TS, Python, PHP, Java, C/C++, Rust, Go — syntax highlighting, tabs, split preview, autosave.</p></div>
+      <div class="fcard"><div class="ico">⇄</div><h4>Converter</h4><p>Website → PWA, Android APK/AAB, Windows/Linux/macOS builds, plus responsive layout conversion.</p></div>
+      <div class="fcard"><div class="ico">⑂</div><h4>Repositories</h4><p>Branches, commits, pull requests, issues, releases, code review, rollback and full audit log.</p></div>
+      <div class="fcard"><div class="ico">◎</div><h4>Preview browser</h4><p>Desktop, tablet and mobile viewports with console, network inspection and isolated project sandboxes.</p></div>
+      <div class="fcard"><div class="ico">▲</div><h4>Deployment engine</h4><p>Queue, build logs, environment variables, SSL, CDN, rollback and health monitoring.</p></div>
+      <div class="fcard"><div class="ico">☁</div><h4>External networks</h4><p>Connect GitHub, GitLab, Vercel, Netlify, Cloudflare, AWS, Azure, DigitalOcean and your own VPS over SSH.</p></div>
+      <div class="fcard"><div class="ico">✦</div><h4>AI assistant</h4><p>Generate, explain, repair and secure code — always with a backup and a diff before anything is applied.</p></div>
+    </div>
+  </div>
+
+  <footer class="cfoot">
+    <span>© <span id="yr"></span> Global Pilgrim Cloud &amp; Robotics Platform. All rights reserved.</span>
+    <span>Owner account · Olawale Abdul-Ganiyu Adeshina</span>
+  </footer>

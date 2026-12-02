@@ -1,0 +1,10 @@
+Use see-image to view: /workspace/.screenshots/step_121.png
+=== END ===
+=== BROWSER STATE ===
+URL: http://localhost:8091/
+Title: Global Pilgrim Cloud — Build, Convert, Deploy
+Result: Text from #authHint: Admin demo · admin / pilgrim2025  ·  Customer · demo@pilgrim.gp / demo1234
+
+Interactive elements (11):
+  [0] a "Platform" -> #features
+  [1] a "Deploy" -> #features

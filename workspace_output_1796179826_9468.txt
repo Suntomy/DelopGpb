@@ -1,0 +1,163 @@
+    if (pass.length < 6) return authError("Password must be at least 6 characters.");
+    if (S.users.some(u => u.email.toLowerCase() === email.toLowerCase())) return authError("That email is already registered.");
+    const u = { id: uid("u"), name: name.trim(), email: email.trim(), password: pass, role: "customer", plan: "Starter", joined: now() };
+    S.users.push(u);
+    const proj = { id: uid("p"), owner: u.id, name: slug(name) + "-site", files: JSON.parse(JSON.stringify(TPL_LANDING)), updated: now(), domain: slug(name) + "-site.globalpilgrim.app" };
+    S.projects.push(proj);
+    S.session = { role: "customer", id: u.id, name: u.name, email: u.email };
+    log("ok", "auth", "New customer registered: " + u.name + " (" + u.email + ")");
+    log("info", "project", "Scaffolded starter project " + proj.name + " for " + u.name);
+    enterApp();
+  }
+  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 24) || "project"; }
+
+  /* ---------------------------- app entry ---------------------------- */
+  function enterApp() {
+    save();
+    $("#cover").classList.add("hidden");
+    $("#app").classList.remove("hidden");
+    const isAdmin = S.session.role === "admin";
+    $$(".admin-only").forEach(el => el.classList.toggle("hidden", !isAdmin));
+    $$(".customer-only").forEach(el => el.style.display = isAdmin ? "none" : "block");
+    $("#sbName").textContent = S.session.name;
+    $("#sbRole").textContent = isAdmin ? "Administrator · Owner" : "Customer · " + (planOf(S.session.id) || "Starter");
+    const initials = S.session.name.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
+    $("#sbAvatar").textContent = initials;
+    $("#tbAvatar").textContent = initials;
+    $("#tbAvatar").classList.toggle("green", !isAdmin);
+    const promptTxt = isAdmin ? "admin@globalpilgrim:~$" : (S.session.email.split("@")[0] + "@globalpilgrim:~$");
+    const tp = $("#termPrompt"); if (tp) tp.textContent = promptTxt;
+    const tn = $("#termName"); if (tn) tn.textContent = isAdmin ? "admin@globalpilgrim:~$ monitor --global" : promptTxt + " project shell";
+    const ct = $("#chartTitle"); if (ct) ct.textContent = isAdmin ? "Revenue stream" : "Traffic trend";
+    const ts = $("#termSub"); if (ts) ts.textContent = isAdmin ? "Watch customers using the platform in real time." : "Your project shell and build output.";
+    if (!S.logs.length) {
+      log("sys", "boot", "Global Pilgrim Cloud runtime online · 4 regions healthy");
+      log("info", "billing", "Revenue engine armed · +$" + S.admin.rate + "/second");
+    }
+    log("info", "session", (isAdmin ? "Owner" : "Customer") + " workspace loaded · " + S.session.email);
+    switchView(isAdmin ? "overview" : "overview");
+    renderAll();
+    startTrafficOnce();
+    if (isAdmin) toast("Administrator console unlocked — balance is accruing live.", "ok");
+    else toast("Welcome to your workspace, " + S.session.name.split(" ")[0] + ".", "ok");
+  }
+
+  function planOf(id) { const u = S.users.find(x => x.id === id); return u ? u.plan : ""; }
+
+  let trafficStarted = false;
+  function startTrafficOnce() { if (trafficStarted) return; trafficStarted = true; setTimeout(simulateTraffic, 2400); }
+
+  function logout() {
+    if (S.session) log("warn", "auth", S.session.name + " signed out");
+    S.session = null;
+    save();
+    $("#app").classList.add("hidden");
+    $("#cover").classList.remove("hidden");
+    window.scrollTo(0, 0);
+    toast("Signed out.", "info");
+  }
+
+  /* ---------------------------- navigation ---------------------------- */
+  const TITLES = {
+    overview: ["Overview", "Platform health and revenue"],
+    projects: ["Projects", "Create, import and manage projects"],
+    editor: ["Code editor", "Edit source and preview live"],
+    deployments: ["Deployments", "Build queue, history and rollback"],
+    terminal: ["Live terminal", "Watch customers using the platform"],
+    networks: ["Networks", "External providers and deployment targets"],
+    ninja: ["ConsoleNinja", "Self-healing robot · scoped to this platform"],
+    wallet: ["Admin balance", "Owner-only revenue and withdrawals"],
+    customers: ["Customers", "Accounts using Global Pilgrim servers"]
+  };
+  function switchView(v) {
+    $$(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+    $$(".view").forEach(s => s.classList.toggle("active", s.dataset.view === v));
+    const meta = TITLES[v] || ["Workspace", ""];
+    $("#tbTitle").textContent = meta[0];
+    $("#tbSub").textContent = meta[1];
+    $("#sidebar").classList.remove("open");
+    if (v === "editor") refreshEditor();
+    if (v === "wallet") renderWallet();
+    if (v === "customers") renderCustomers();
+-----
+    };
+  }
+
+  /* ---------------------------- events ---------------------------- */
+  function bind() {
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    // cover
+    $("#coverSignInBtn").onclick = () => { $("#fEmail").focus(); $("#authCard").scrollIntoView({ behavior: "smooth", block: "center" }); };
+    $$(".auth-tabs button").forEach(b => b.onclick = () => setAuthMode(b.dataset.auth));
+    $$("#roleToggle button").forEach(b => b.onclick = () => { if (b.disabled) return; authRole = b.dataset.role; paintRole(); });
+
+    $("#authForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const id = $("#fEmail").value.trim();
+      const pass = $("#fPass").value;
+      if (!id || !pass) return authError("Enter your credentials to continue.");
+      if (authMode === "signup") signUp($("#fName").value, id, pass);
+      else signIn(authRole, id, pass);
+    });
+
+    // nav
+    $$(".nav-item").forEach(b => b.onclick = () => switchView(b.dataset.view));
+    $$("[data-goto]").forEach(b => b.onclick = () => switchView(b.dataset.goto));
+    $("#logoutBtn").onclick = logout;
+
+    // projects
+    $("#newProjectBtn").onclick = newProjectModal;
+    $("#newProjectBtn2").onclick = newProjectModal;
+    $("#importZipBtn").onclick = importZipModal;
+
+    // editor
+    $("#projectSelect").onchange = e => { currentProjectId = e.target.value; currentFile = null; refreshEditor(); };
+    $("#saveFileBtn").onclick = saveCurrentFile;
+    $("#newFileBtn").onclick = () => newFileModal(false);
+    $("#newFolderBtn").onclick = () => newFileModal(true);
+    $("#deployBtn").onclick = () => deployProject(currentProjectId);
+    $("#deployBtn2").onclick = () => deployProject(currentProjectId);
+    $("#refreshPreview").onclick = updatePreview;
+    $$(".dev").forEach(b => b.onclick = () => {
+      if (!b.dataset.dev) return;
+      $$(".dev").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      const f = $("#previewFrame");
+      const sizes = { desktop: ["100%", "100%"], tablet: ["768px", "100%"], mobile: ["390px", "100%"] };
+      const s = sizes[b.dataset.dev];
+      if (s) { f.style.width = s[0]; f.style.height = s[1]; f.style.maxWidth = "100%"; }
+    });
+
+    const area = $("#codeArea");
+    area.addEventListener("input", () => {
+      syncGutter();
+      const p = project();
+      if (p && currentFile) { p.files[currentFile] = area.value; p.updated = now(); }
+      $("#editorStatus").textContent = "unsaved";
+      $("#editorStatus").className = "tag build";
+    });
+    area.addEventListener("scroll", () => { $("#gutter").scrollTop = area.scrollTop; });
+    area.addEventListener("keyup", () => {
+      const pos = area.selectionStart;
+      const before = area.value.slice(0, pos).split("\n");
+      $("#cursorInfo").textContent = "Ln " + before.length + ", Col " + (before[before.length - 1].length + 1);
+    });
+    area.addEventListener("keydown", e => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "s") { e.preventDefault(); saveCurrentFile(); }
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const s = area.selectionStart, en = area.selectionEnd;
+        area.value = area.value.slice(0, s) + "  " + area.value.slice(en);
+        area.selectionStart = area.selectionEnd = s + 2;
+        syncGutter();
+      }
+    });
+
+    // terminal
+    const ti = $("#termInput");
+    ti.addEventListener("keydown", e => {
+      if (e.key === "Enter") { runCommand(ti.value); ti.value = ""; }
+    });
+    $("#clearTermBtn").onclick = () => { S.logs = []; save(); renderTerms(); };
+

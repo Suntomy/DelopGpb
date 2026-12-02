@@ -1,0 +1,5 @@
+total 136
+drwxr-xr-x 2 root root   4096 Dec  2 02:31 .
+drwxr-xr-x 9 user user   4096 Dec  2 02:42 ..
+-rw-r--r-- 1 root root 129450 Dec  2 02:45 index.html
+200
